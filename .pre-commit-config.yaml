@@ -1,0 +1,29 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      # Lint Python code with ruff and auto-fix what it can
+      - id: ruff-check
+        args: [--fix]
+      # Format Python code with ruff's formatter
+      - id: ruff-format
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      # Scan staged changes for secrets (API keys, tokens) and block the commit
+      - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Block files larger than 500 KB from being committed
+      - id: check-added-large-files
+      # Ensure every file ends with exactly one newline
+      - id: end-of-file-fixer
+      # Strip trailing whitespace from lines
+      - id: trailing-whitespace
+      # Validate YAML files parse correctly
+      - id: check-yaml
+      # Validate TOML files parse correctly
+      - id: check-toml

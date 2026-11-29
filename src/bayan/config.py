@@ -1,0 +1,37 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT = Path(__file__).resolve().parents[2]
+
+DATA_DIR = ROOT / "data"
+EVAL_DIR = ROOT / "eval"
+RESULTS_DIR = ROOT / "results"
+VECTOR_DB_DIR = ROOT / "vector_db"
+
+
+class Settings(BaseSettings):
+    """Settings read from environment variables or the .env file."""
+
+    model_config = SettingsConfigDict(
+        env_file=ROOT / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    openai_api_key: SecretStr
+    anthropic_api_key: SecretStr | None = None
+
+    generation_model: str = "gpt-4o-mini-2024-07-18"
+    embedding_model: str = "BAAI/bge-m3"
+
+    seed: int = 42
+    log_level: str = "INFO"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Create Settings once, then reuse the same object everywhere."""
+    return Settings()
