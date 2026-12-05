@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from bayan.config import DATA_DIR
+from bayan.text_norm import fix_reversed_numbers
 
 logger = logging.getLogger(__name__)
 
@@ -64,8 +65,8 @@ def parse_sections(markdown: str) -> tuple[str, list[Section]]:
 def load_sheet(path: Path, sheet_id: str, lang: str, url: str) -> FactSheet:
     text = path.read_text(encoding="utf-8")
 
-    # if lang == "ar":
-    #   text = fix_reveresed_numbers(text)
+    if lang == "ar":
+        text = fix_reversed_numbers(text)
     title, sections = parse_sections(text)
 
     if not sections:
