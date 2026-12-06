@@ -24,3 +24,4 @@ data/processed/
 vector_db/
 eval/datasets/dev_review.md
 eval/datasets/dev.jsonl
+eval/datasets/test_sampling.md

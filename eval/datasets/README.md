@@ -43,5 +43,6 @@ The script and overrides are enough to rebuild it exactly.
 
 Changes to `test.jsonl` only before the final run, never after seeing results.
 
-| Date | Change | Reason |
-| ---- | ------ | ------ |
+| Date       | Change                                                                                                                  | Reason                                                                             |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 2026-12-06 | Created: 32 questions (16 EN, 16 AR; 20 factual, 6 synthesis, 4 missing info, 2 false premise). SHA-256 `251795015bff`. | Initial freeze. 4 rows share a section with dev but ask different facts (checked). |
