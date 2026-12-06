@@ -24,6 +24,7 @@ NOT_ANSWERABLE = "Not answerable"
 FALSE_PREMISE = "This question rests on a false premise"
 OVERRIDES = EVAL_DIR / "datasets" / "dev_overrides.json"
 REVIEW = EVAL_DIR / "datasets" / "dev_review.md"
+DIALECT = EVAL_DIR / "datasets" / "dev_dialect.txt"
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -166,6 +167,28 @@ def write_review(items, sections) -> None:
     REVIEW.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def dialect_rows(ar_rows: dict) -> list[dict]:
+    """Dialect rewrites of MSA questions: same gold and answer, only the wording changes."""
+    rows = []
+    for line in DIALECT.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        paper_id, dialect, question = (part.strip() for part in line.split("|", 2))
+        msa = ar_rows[paper_id]
+        rows.append(
+            {
+                **msa,
+                "id": f"dev_dialect_{paper_id}",
+                "category": "dialect",
+                "question": question,
+                "source": "new",
+                "dialect": dialect,
+                "pair": msa["id"],
+            }
+        )
+    return rows
+
+
 def main() -> None:
     setup_logging()
     research = Path(sys.argv[1])
@@ -176,6 +199,7 @@ def main() -> None:
 
     overrides = load_overrides()
     en_rows = {}
+    ar_rows = {}
     review_items = []
     rows, flagged = [], []
     for lang in ("en", "ar"):
@@ -196,8 +220,11 @@ def main() -> None:
                 row, problems = arabic_row(q, *en_rows[q["id"]])
                 if f"ar:{q['id']}" in overrides:
                     row["gold"], problems = overrides[f"ar:{q['id']}"], []
+                ar_rows[q["id"]] = row  # NEW: keep MSA rows so dialect rows can copy them
             rows.append(row)
             flagged += [f"{row['id']}: {p}" for p in problems]
+
+    rows += dialect_rows(ar_rows)  # NEW: add your 10 dialect questions
 
     out = EVAL_DIR / "datasets" / "dev.jsonl"
     with open(out, "w", encoding="utf-8") as f:
