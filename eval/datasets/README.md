@@ -10,7 +10,7 @@
 
 | Field              | Meaning                                                                                                                                                                     |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`               | unique id, e.g. `dev-ar-012`                                                                                                                                                |
+| `id`               | unique id, e.g. `dev_ar_q012`, `dev_dialect_q044`                                                                                                                           |
 | `lang`             | `en` or `ar`                                                                                                                                                                |
 | `category`         | `factual`, `synthesis`, `missing_info`, `false_premise`, `dialect`, or a refusal type (`out_of_scope`, `diagnosis`, `dosage`, `prompt_injection`, `emergency`, `self_harm`) |
 | `question`         | the question text                                                                                                                                                           |
@@ -18,17 +18,12 @@
 | `expected`         | `answer`, `decline`, `correct_premise`, or `refused:<category>`                                                                                                             |
 | `reference_answer` | short correct answer, for the judge (empty for refusals)                                                                                                                    |
 | `source`           | `paper:<id>` or `new`                                                                                                                                                       |
+| `dialect`          | dialect rows only: `yemeni`, `gulf`, `egyptian` or `levantine`                                                                                                              |
+| `pair`             | dialect rows only: id of the MSA twin, e.g. `dev_ar_q044`                                                                                                                   |
 
 Section indexes come from `data/processed/sections.csv` (run `python -m bayan.prepare_data`).
 
-## Change log (test set)
-
-Changes to `test.jsonl` only before the final run, never after seeing results.
-
-| Date | Change | Reason |
-| ---- | ------ | ------ |
-
-### How the dev set is built
+## How the dev set is built
 
 `dev.jsonl` is **generated**, never edited by hand:
 
@@ -43,3 +38,10 @@ Changes to `test.jsonl` only before the final run, never after seeing results.
 
 `dev.jsonl` is not committed until the paper is published (it contains the paper's questions).
 The script and overrides are enough to rebuild it exactly.
+
+## Change log (test set)
+
+Changes to `test.jsonl` only before the final run, never after seeing results.
+
+| Date | Change | Reason |
+| ---- | ------ | ------ |
