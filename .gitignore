@@ -22,3 +22,5 @@ wheels/
 data/raw/
 data/processed/
 vector_db/
+eval/datasets/dev_review.md
+eval/datasets/dev.jsonl

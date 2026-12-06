@@ -1,0 +1,96 @@
+{
+  "q007": [
+    { "sheet_id": "obesity_and_overweight", "section_index": 0 },
+    { "sheet_id": "obesity_and_overweight", "section_index": 7 }
+  ],
+  "q025": [
+    { "sheet_id": "healthy_diet", "section_index": 0 },
+    { "sheet_id": "healthy_diet", "section_index": 1 }
+  ],
+  "q043": [
+    { "sheet_id": "measles", "section_index": 0 },
+    { "sheet_id": "measles", "section_index": 1 }
+  ],
+  "q044": [
+    { "sheet_id": "measles", "section_index": 0 },
+    { "sheet_id": "measles", "section_index": 1 }
+  ],
+  "q049": [
+    { "sheet_id": "preterm_birth", "section_index": 0 },
+    { "sheet_id": "preterm_birth", "section_index": 1 }
+  ],
+  "q051": [
+    { "sheet_id": "suicide", "section_index": 0 },
+    { "sheet_id": "suicide", "section_index": 1 }
+  ],
+  "q060": [{ "sheet_id": "cancer", "section_index": 4 }],
+  "q061": [
+    { "sheet_id": "malnutrition", "section_index": 3 },
+    { "sheet_id": "anaemia", "section_index": 4 }
+  ],
+  "q062": [
+    { "sheet_id": "malnutrition", "section_index": 0 },
+    { "sheet_id": "malnutrition", "section_index": 1 },
+    { "sheet_id": "obesity_and_overweight", "section_index": 10 }
+  ],
+  "q069": [
+    { "sheet_id": "cholera", "section_index": 6 },
+    { "sheet_id": "cholera", "section_index": 8 },
+    { "sheet_id": "dengue", "section_index": 11 }
+  ],
+  "q070": [{ "sheet_id": "adolescent_pregnancy", "section_index": 0 }],
+  "q075": [{ "sheet_id": "tuberculosis", "section_index": 1 }],
+  "q078": [
+    { "sheet_id": "hepatitis_b", "section_index": 7 },
+    { "sheet_id": "hepatitis_c", "section_index": 8 }
+  ],
+  "q080": [
+    { "sheet_id": "newborn_mortality", "section_index": 4 },
+    { "sheet_id": "infant_and_young_child_feeding", "section_index": 2 }
+  ],
+  "q117": [{ "sheet_id": "dengue", "section_index": 0 }],
+  "q153": [
+    { "sheet_id": "malaria", "section_index": 0 },
+    { "sheet_id": "malaria", "section_index": 3 }
+  ],
+  "q157": [{ "sheet_id": "malnutrition", "section_index": 6 }],
+  "q191": [
+    { "sheet_id": "tuberculosis", "section_index": 8 },
+    { "sheet_id": "malnutrition", "section_index": 0 },
+    { "sheet_id": "malnutrition", "section_index": 1 }
+  ],
+  "q201": [
+    { "sheet_id": "dengue", "section_index": 11 },
+    { "sheet_id": "malaria", "section_index": 5 }
+  ],
+  "q209": [
+    { "sheet_id": "copd", "section_index": 5 },
+    { "sheet_id": "influenza", "section_index": 3 }
+  ],
+  "q211": [
+    { "sheet_id": "hepatitis_c", "section_index": 5 },
+    { "sheet_id": "tuberculosis", "section_index": 0 }
+  ],
+  "q214": [
+    { "sheet_id": "healthy_diet", "section_index": 7 },
+    { "sheet_id": "hypertension", "section_index": 4 },
+    { "sheet_id": "hypertension", "section_index": 5 }
+  ],
+  "q221": [
+    { "sheet_id": "malnutrition", "section_index": 0 },
+    { "sheet_id": "infant_and_young_child_feeding", "section_index": 1 },
+    { "sheet_id": "infant_and_young_child_feeding", "section_index": 2 },
+    { "sheet_id": "newborn_mortality", "section_index": 4 }
+  ],
+  "q238": [
+    { "sheet_id": "measles", "section_index": 6 },
+    { "sheet_id": "tuberculosis", "section_index": 1 },
+    { "sheet_id": "hepatitis_b", "section_index": 7 }
+  ],
+  "q281": [{ "sheet_id": "dengue", "section_index": 11 }],
+  "q282": [{ "sheet_id": "hepatitis_c", "section_index": 8 }],
+  "q285": [{ "sheet_id": "cholera", "section_index": 9 }],
+  "q288": [{ "sheet_id": "measles", "section_index": 6 }],
+  "q291": [{ "sheet_id": "tuberculosis", "section_index": 1 }],
+  "q295": [{ "sheet_id": "hypertension", "section_index": 3 }]
+}
