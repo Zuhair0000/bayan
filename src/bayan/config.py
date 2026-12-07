@@ -10,6 +10,7 @@ DATA_DIR = ROOT / "data"
 EVAL_DIR = ROOT / "eval"
 RESULTS_DIR = ROOT / "results"
 VECTOR_DB_DIR = ROOT / "vector_db"
+CHUNKS_PATH = DATA_DIR / "processed" / "chunks.jsonl"
 
 
 class Settings(BaseSettings):
@@ -26,6 +27,8 @@ class Settings(BaseSettings):
 
     generation_model: str = "gpt-4o-mini-2024-07-18"
     embedding_model: str = "BAAI/bge-m3"
+    chunk_max_tokens: int = 400
+    chunk_overlap_tokens: int = 50
 
     seed: int = 42
     log_level: str = "INFO"
