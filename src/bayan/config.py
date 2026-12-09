@@ -11,6 +11,7 @@ EVAL_DIR = ROOT / "eval"
 RESULTS_DIR = ROOT / "results"
 VECTOR_DB_DIR = ROOT / "vector_db"
 CHUNKS_PATH = DATA_DIR / "processed" / "chunks.jsonl"
+CHROMA_COLLECTION = "chunks_{lang}"
 
 
 class Settings(BaseSettings):
