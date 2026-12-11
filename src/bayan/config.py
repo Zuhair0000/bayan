@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-m3"
     chunk_max_tokens: int = 400
     chunk_overlap_tokens: int = 50
+    reranker_model: str = "BAAI/bge-reranker-v2-m3"
+    candidate_pool: int = 10
+    retrieval_k: int = 10
 
     seed: int = 42
     log_level: str = "INFO"
