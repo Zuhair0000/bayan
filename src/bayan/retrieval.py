@@ -44,7 +44,7 @@ def dense_search(question: str, lang: str, k: int) -> list[Hit]:
 @lru_cache
 def _bm25(lang: str) -> tuple[BM25Okapi, list[Chunk]]:
     chunks = [c for c in load_chunks().values() if c.lang == lang]
-    index = BM25Okapi([tokenize(c.embed.text, lang) for c in chunks])
+    index = BM25Okapi([tokenize(c.embed_text, lang) for c in chunks])
     return index, chunks
 
 
