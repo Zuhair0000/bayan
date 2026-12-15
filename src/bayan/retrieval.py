@@ -11,7 +11,7 @@ from bayan.config import CHROMA_COLLECTION, CHUNKS_PATH, VECTOR_DB_DIR, get_sett
 from bayan.embeddings import embed
 from bayan.text_norm import tokenize
 
-MODES = ("dense", "b,25", "hybrid", "dense+rerank", "hybrid+rerank")
+MODES = ("dense", "bm25", "hybrid", "dense+rerank", "hybrid+rerank")
 
 
 @dataclass
