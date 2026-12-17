@@ -81,7 +81,7 @@ def rerank(question: str, hits: list[Hit], top_k: int) -> list[Hit]:
 
 
 def retrieve(
-    question: str, lang: str, mode: str = "hubrid+rerank", k: int | None = None
+    question: str, lang: str, mode: str = "hybrid+rerank", k: int | None = None
 ) -> list[Hit]:
     settings = get_settings()
     k = k or settings.retrieval_k
@@ -91,7 +91,7 @@ def retrieve(
         return dense_search(question, lang, k)
     if mode == "bm25":
         return bm25_search(question, lang, k)
-    if mode in ("hubrid", "hubrid+rerank"):
+    if mode in ("hybrid", "hybrid+rerank"):
         fused = rrf([dense_search(question, lang, pool), bm25_search(question, lang, pool)])
         candidates = fused[:pool]
     elif mode == "dense+rerank":
